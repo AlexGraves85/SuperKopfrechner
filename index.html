@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super-Kopfrechner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="KR_LOGO.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Super-Kopfrechner <img src="KR_LOGO.ico" alt="" class="header-logo"></h1>
+    </header>
+
+    <div id="settingsOverlay">
+      <div id="settingsPanel">
+        <div class="settings-header">
+          <h2>Einstellungen</h2>
+          <button id="settingsClose" aria-label="Schließen">✕</button>
+        </div>
+        <div class="settings-body">
+          <div class="settings-group">
+            <label class="settings-label">Modus</label>
+            <div class="toggle-group" id="modeToggle">
+              <button class="toggle-btn active" data-value="single">Einzelaufgabe</button>
+              <button class="toggle-btn" data-value="table">10er-Tabelle</button>
+            </div>
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Zahlenbereich</label>
+            <div class="toggle-group" id="rangeToggle">
+              <button class="toggle-btn active" data-value="100">100</button>
+              <button class="toggle-btn" data-value="1000">1000</button>
+            </div>
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Operationen</label>
+            <div class="toggle-group" id="opToggle">
+              <button class="toggle-btn active" data-value="all">Alle</button>
+              <button class="toggle-btn" data-value="+">+</button>
+              <button class="toggle-btn" data-value="-">−</button>
+              <button class="toggle-btn" data-value="*">×</button>
+              <button class="toggle-btn" data-value="/">÷</button>
+            </div>
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Level wählen</label>
+            <div class="toggle-group" id="levelToggle"></div>
+          </div>
+          <div class="settings-dev">
+            <button id="devBtn" class="dev-btn" title="Entwicklermodus">🔑</button>
+            <span class="dev-status" id="devStatus"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div id="singleView">
+        <div id="question">12 + 7</div>
+        <div id="options"></div>
+        <div id="feedback"></div>
+        <button id="nextBtn">Nächste Aufgabe →</button>
+      </div>
+
+      <div id="tableView" class="hidden">
+        <div id="tableHeader">
+          <span id="tableTitle">10 Aufgaben – Level 1</span>
+        </div>
+        <div id="tableBody"></div>
+        <div id="tableFooter">
+          <div id="tableFeedback"></div>
+          <button id="tableActionBtn">Alle prüfen</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <div id="progressContainer">
+          <div id="progressTrack">
+            <div id="progressFill"></div>
+          </div>
+          <span id="progressText">0 / 10</span>
+        </div>
+        <div class="auto-toggle">
+          <span class="auto-label">Auto</span>
+          <div id="toggleSwitch" role="switch" aria-checked="false" tabindex="0">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-row" id="levelRow">
+        <div id="levelBadge">Level 1</div>
+        <button id="settingsBtn" aria-label="Einstellungen" title="Einstellungen">⚙️</button>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
